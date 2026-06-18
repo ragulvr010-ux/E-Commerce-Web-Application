@@ -11,6 +11,11 @@ export default function SearchBar({ value, onChange, onSubmit }) {
   const { addItem } = useCart();
 
   useEffect(() => setQuery(value || ''), [value]);
+  // filters state
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [sortBy, setSortBy] = useState('');
 
   // Debounced search
   useEffect(() => {
@@ -46,11 +51,7 @@ export default function SearchBar({ value, onChange, onSubmit }) {
     onChange && onChange(v);
   };
 
-  // filters state
-  const [selectedCategory, setSelectedCategory] = useState('');
-  const [minPrice, setMinPrice] = useState('');
-  const [maxPrice, setMaxPrice] = useState('');
-  const [sortBy, setSortBy] = useState('');
+  
 
   return (
     <div className="relative" ref={ref}>

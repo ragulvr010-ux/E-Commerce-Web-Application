@@ -20,7 +20,14 @@ export default function Header() {
         <nav className="space-x-4 flex items-center">
           <Link to="/products">Products</Link>
           <Link to="/cart" className="relative">Cart{count > 0 && <span className="ml-1 text-sm bg-red-500 text-white rounded-full px-2">{count}</span>}</Link>
-          {user ? <Link to="/profile">{user.name}</Link> : <Link to="/login">Login</Link>}
+          {user ? (
+            <Link to="/profile">{user.name}</Link>
+          ) : (
+            <>
+              <Link to="/login">Login</Link>
+              <Link to="/register">Register</Link>
+            </>
+          )}
         </nav>
       </div>
     </header>
